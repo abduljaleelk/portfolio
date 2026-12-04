@@ -440,7 +440,17 @@ body.view-portfolio nav a[href="#portfolio"]::after{content:"";position:absolute
   width: 100%; height: 100%; object-fit: cover; object-position: center;
 }
 </style>
-<style>.book-dialog .book-nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap}.book-dialog .book-nav button{box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:23px;line-height:1;touch-action:manipulation}.book-dialog .book-nav button:disabled{opacity:.35;cursor:default}</style></head>
+<style>.book-dialog .book-nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap}.book-dialog .book-nav button{box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:23px;line-height:1;touch-action:manipulation}.book-dialog .book-nav button:disabled{opacity:.35;cursor:default}</style><style>
+/* Landscape logo previews: preserve complete original artwork. */
+.gal.is-logo{--w:min(46vw,600px,78vh)}
+.gal.is-logo .gal-stage{height:calc(var(--w)*.76)}
+.gal.is-logo .gal-slide{height:calc(var(--w)*.6735)}
+.gal.is-logo .gal-slide img{object-fit:contain!important;object-position:center}
+#work .pf-card[data-c="Logo"] .pf-img{aspect-ratio:1504/1013}
+#work .pf-card[data-c="Logo"] .pf-img img{object-fit:contain!important;padding:0}
+@media(max-width:640px){.gal.is-logo{--w:min(82vw,420px,100vh)}}
+</style>
+</head>
 <body>
 <div class="wrap" id="top">
   <header>
@@ -969,6 +979,7 @@ function open(card){
   if(isOpen)return;
   if(!gal)shell();
   var list=cards.filter(function(c){return !c.hidden});
+  gal.classList.toggle('is-logo',card.dataset.c==='Logo');
   fill(list);if(!items.length)return;
   idx=Math.max(0,list.indexOf(card));clearTimeout(closing);
   isOpen=true;lastFocus=document.activeElement;layout();
